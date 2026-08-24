@@ -23,7 +23,6 @@ public class PigMixin implements IYuumiProxy {
 
     private static final double BLOCKS_TO_RIGHT = 0.70;
     private static final double BLOCKS_BEHIND = 0.75;
-    private static final double BLOCKS_ABOVE = 2.0;
 
     @Unique
     private UUID bookUuid;
@@ -69,14 +68,27 @@ public class PigMixin implements IYuumiProxy {
                         float yawRad = host.getYRot() * ((float) Math.PI / 180F);
                         double offsetX = BLOCKS_TO_RIGHT * Math.sin(yawRad) - BLOCKS_BEHIND * Math.cos(yawRad);
                         double offsetZ = -BLOCKS_TO_RIGHT * Math.cos(yawRad) - BLOCKS_BEHIND * Math.sin(yawRad);
-                        proxy.teleportTo(host.getX() + offsetX, host.getY() + BLOCKS_ABOVE, host.getZ() + offsetZ);
+                        proxy.teleportTo(host.getX() + offsetX, host.getY() + 2.0, host.getZ() + offsetZ);
                         proxy.setYRot(host.getYRot());
 
                         if (this.bookUuid != null) {
-                            net.minecraft.world.entity.Entity book = ((net.minecraft.server.level.ServerLevel) proxy.level()).getEntity(this.bookUuid);
+                            net.minecraft.world.entity.Entity book = ((net.minecraft.server.level.ServerLevel) proxy
+                                    .level()).getEntity(this.bookUuid);
                             if (book != null) {
-                                book.teleportTo(host.getX() + offsetX, host.getY() + 1.0, host.getZ() + offsetZ);
-                                book.setYRot(host.getYRot());
+                                book.teleportTo(host.getX() + offsetX, host.getY() + 1.25, host.getZ() + offsetZ);
+                                
+                                float bookYRot = host.getYRot();
+                                if (this.riderPlayer != null) {
+                                    Player rider = proxy.level().getPlayerByUUID(this.riderPlayer);
+                                    if (rider != null) {
+                                        bookYRot = rider.getYRot();
+                                    }
+                                }
+                                book.setYRot(bookYRot);
+                                if (book instanceof net.minecraft.world.entity.LivingEntity livingBook) {
+                                    livingBook.yBodyRot = bookYRot;
+                                    livingBook.yHeadRot = bookYRot;
+                                }
                             }
                         }
                     } else if (proxy.tickCount > 20 || !proxy.isVehicle()) {
@@ -86,14 +98,15 @@ public class PigMixin implements IYuumiProxy {
                                 rider.getAttribute(Attributes.SCALE).setBaseValue(1.0);
                             }
                         }
-                        
+
                         if (this.bookUuid != null) {
-                            net.minecraft.world.entity.Entity book = ((net.minecraft.server.level.ServerLevel) proxy.level()).getEntity(this.bookUuid);
+                            net.minecraft.world.entity.Entity book = ((net.minecraft.server.level.ServerLevel) proxy
+                                    .level()).getEntity(this.bookUuid);
                             if (book != null) {
                                 book.discard();
                             }
                         }
-                        
+
                         proxy.discard();
                     }
                 }

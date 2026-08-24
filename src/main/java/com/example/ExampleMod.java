@@ -66,7 +66,13 @@ public class ExampleMod implements ModInitializer {
 
                         YuumiBookEntity book = new YuumiBookEntity(ModEntities.YUUMI_BOOK, world);
                         book.setTarget(targetPlayer);
-                        book.setPos(targetPlayer.getX(), targetPlayer.getY() + 1.0, targetPlayer.getZ());
+                        book.setRider(sourcePlayer);
+                        
+                        if (book.getAttribute(Attributes.SCALE) != null) {
+                            book.getAttribute(Attributes.SCALE).setBaseValue(0.5);
+                        }
+                        
+                        book.setPos(targetPlayer.getX(), targetPlayer.getY() + 0.0, targetPlayer.getZ());
                         world.addFreshEntity(book);
 
                         ((IYuumiProxy) proxy).setBookUuid(book.getUUID());
@@ -92,6 +98,8 @@ public class ExampleMod implements ModInitializer {
 
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             Player player = handler.getPlayer();
+            
+            // If the disconnecting player is a RIDER
             if (player.getVehicle() instanceof Pig proxy && ((IYuumiProxy) proxy).getHostPlayer() != null) {
                 if (player.getAttribute(Attributes.SCALE) != null) {
                     player.getAttribute(Attributes.SCALE).setBaseValue(1.0);
@@ -107,6 +115,36 @@ public class ExampleMod implements ModInitializer {
                 
                 player.stopRiding();
                 proxy.discard();
+            }
+            
+            // If the disconnecting player is a HOST
+            for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+                for (net.minecraft.world.entity.Entity entity : level.getAllEntities()) {
+                    if (entity instanceof Pig proxy && ((IYuumiProxy) proxy).getHostPlayer() != null) {
+                        if (((IYuumiProxy) proxy).getHostPlayer().equals(player.getUUID())) {
+                            java.util.UUID riderUuid = ((IYuumiProxy) proxy).getRiderPlayer();
+                            if (riderUuid != null) {
+                                Player rider = level.getPlayerByUUID(riderUuid);
+                                if (rider != null) {
+                                    if (rider.getAttribute(Attributes.SCALE) != null) {
+                                        rider.getAttribute(Attributes.SCALE).setBaseValue(1.0);
+                                    }
+                                    rider.stopRiding();
+                                }
+                            }
+                            
+                            java.util.UUID bookUuid = ((IYuumiProxy) proxy).getBookUuid();
+                            if (bookUuid != null) {
+                                net.minecraft.world.entity.Entity book = level.getEntity(bookUuid);
+                                if (book != null) {
+                                    book.discard();
+                                }
+                            }
+                            
+                            proxy.discard();
+                        }
+                    }
+                }
             }
         });
     }

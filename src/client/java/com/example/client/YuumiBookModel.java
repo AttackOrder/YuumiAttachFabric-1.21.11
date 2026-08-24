@@ -19,13 +19,9 @@ public class YuumiBookModel extends EntityModel<LivingEntityRenderState> {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        partdefinition.addOrReplaceChild("seat", CubeListBuilder.create().texOffs(0, 0).addBox(-4F, 0F, -4F, 8F, 2F, 8F), PartPose.offsetAndRotation(0F, 4F, 0F, 0.0F, 0.0F, 0.0F));
-        partdefinition.addOrReplaceChild("right_leg_1", CubeListBuilder.create().texOffs(0, 0).mirror().addBox(-1F, 0F, -1F, 2F, 5F, 2F), PartPose.offsetAndRotation(3F, 0F, -3F, 0.08726646259971647F, 0.0F, 0.08726646259971647F));
-        partdefinition.addOrReplaceChild("left_leg_1", CubeListBuilder.create().texOffs(0, 0).addBox(-1F, 0F, -1F, 2F, 5F, 2F), PartPose.offsetAndRotation(-3F, 0F, -3F, 0.08726646259971647F, 0.0F, -0.08726646259971647F));
-        partdefinition.addOrReplaceChild("right_leg_2", CubeListBuilder.create().texOffs(0, 0).mirror().addBox(-1F, 0F, -1F, 2F, 5F, 2F), PartPose.offsetAndRotation(3F, 0F, 3F, -0.08726646259971647F, 0.0F, 0.08726646259971647F));
-        partdefinition.addOrReplaceChild("left_leg_2", CubeListBuilder.create().texOffs(0, 0).addBox(-1F, 0F, -1F, 2F, 5F, 2F), PartPose.offsetAndRotation(-3F, 0F, 3F, -0.08726646259971647F, 0.0F, -0.08726646259971647F));
-        partdefinition.addOrReplaceChild("back_post", CubeListBuilder.create().texOffs(0, 10).addBox(-4F, 0F, 1F, 8F, 5F, 0F), PartPose.offsetAndRotation(0F, 6F, 3F, 0.0F, 0.0F, 0.0F));
-        
+        partdefinition.addOrReplaceChild("cube_1", CubeListBuilder.create().texOffs(0, 18).addBox(-1F, 0F, -8F, 2F, 2F, 16F), PartPose.offsetAndRotation(0F, 0F, 0F, 0.0F, 0.0F, 0.0F));
+        partdefinition.addOrReplaceChild("cube_2", CubeListBuilder.create().texOffs(0, 0).addBox(-12F, -0.2F, -8F, 11F, 2.0F, 16F), PartPose.offsetAndRotation(1F, 0F, 0F, 0.0F, 0.0F, -0.3490658503988659F));
+        partdefinition.addOrReplaceChild("cube_3", CubeListBuilder.create().texOffs(0, 0).mirror().addBox(1F, -0.2F, -8F, 11F, 2.0F, 16F), PartPose.offsetAndRotation(-1F, 0F, 0F, 0.0F, 0.0F, 0.3490658503988659F));
         return LayerDefinition.create(meshdefinition, 32, 32);
     }
 
