@@ -28,6 +28,9 @@ public class ExampleMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModEntities.register();
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(ModEntities.YUUMI_BOOK, net.minecraft.world.entity.Mob.createMobAttributes());
+
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (entity instanceof Player targetPlayer) {
                 Player sourcePlayer = player;
@@ -61,6 +64,13 @@ public class ExampleMod implements ModInitializer {
 
                         world.addFreshEntity(proxy);
 
+                        YuumiBookEntity book = new YuumiBookEntity(ModEntities.YUUMI_BOOK, world);
+                        book.setTarget(targetPlayer);
+                        book.setPos(targetPlayer.getX(), targetPlayer.getY() + 1.0, targetPlayer.getZ());
+                        world.addFreshEntity(book);
+
+                        ((IYuumiProxy) proxy).setBookUuid(book.getUUID());
+
                         Scoreboard scoreboard = world.getScoreboard();
                         PlayerTeam yuumiTeam = scoreboard.getPlayerTeam("yuumi_ghost");
                         if (yuumiTeam == null) {
@@ -70,6 +80,7 @@ public class ExampleMod implements ModInitializer {
                         scoreboard.addPlayerToTeam(targetPlayer.getScoreboardName(), yuumiTeam);
                         scoreboard.addPlayerToTeam(sourcePlayer.getScoreboardName(), yuumiTeam);
                         scoreboard.addPlayerToTeam(proxy.getScoreboardName(), yuumiTeam);
+                        scoreboard.addPlayerToTeam(book.getScoreboardName(), yuumiTeam);
 
                         sourcePlayer.startRiding(proxy, true, false);
                     }
@@ -77,6 +88,26 @@ public class ExampleMod implements ModInitializer {
                 }
             }
             return InteractionResult.PASS;
+        });
+
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            Player player = handler.getPlayer();
+            if (player.getVehicle() instanceof Pig proxy && ((IYuumiProxy) proxy).getHostPlayer() != null) {
+                if (player.getAttribute(Attributes.SCALE) != null) {
+                    player.getAttribute(Attributes.SCALE).setBaseValue(1.0);
+                }
+                
+                java.util.UUID bookUuid = ((IYuumiProxy) proxy).getBookUuid();
+                if (bookUuid != null && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                    net.minecraft.world.entity.Entity book = serverLevel.getEntity(bookUuid);
+                    if (book != null) {
+                        book.discard();
+                    }
+                }
+                
+                player.stopRiding();
+                proxy.discard();
+            }
         });
     }
 

@@ -8,4 +8,7 @@ public interface IYuumiProxy {
     
     UUID getRiderPlayer();
     void setRiderPlayer(UUID uuid);
+
+    UUID getBookUuid();
+    void setBookUuid(UUID uuid);
 }
