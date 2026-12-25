@@ -1,4 +1,4 @@
-package com.example;
+package com.yuumizoomi.yuumiattach;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,12 +10,12 @@ public class ModEntities {
 
     public static final EntityType<YuumiBookEntity> YUUMI_BOOK = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath(ExampleMod.MOD_ID, "yuumi_book"),
+            Identifier.fromNamespaceAndPath(YuumiAttachMod.MOD_ID, "yuumi_book"),
             EntityType.Builder.<YuumiBookEntity>of(YuumiBookEntity::new, MobCategory.MISC)
                     .sized(0.5f, 0.5f)
                     .clientTrackingRange(10)
                     .updateInterval(1)
-                    .build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ExampleMod.MOD_ID, "yuumi_book")))
+                    .build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(YuumiAttachMod.MOD_ID, "yuumi_book")))
     );
 
     public static void register() {

@@ -1,4 +1,4 @@
-package com.example;
+package com.yuumizoomi.yuumiattach;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
@@ -18,8 +18,8 @@ import net.minecraft.world.scores.Scoreboard;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ExampleMod implements ModInitializer {
-    public static final String MOD_ID = "modid";
+public class YuumiAttachMod implements ModInitializer {
+    public static final String MOD_ID = "yuumiattach";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     private static final double BLOCKS_TO_RIGHT = 0.70;
@@ -32,7 +32,7 @@ public class ExampleMod implements ModInitializer {
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(ModEntities.YUUMI_BOOK, net.minecraft.world.entity.Mob.createMobAttributes());
 
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (entity instanceof Player targetPlayer) {
+            if (entity instanceof net.minecraft.world.entity.LivingEntity targetPlayer) {
                 Player sourcePlayer = player;
 
                 if (hand == InteractionHand.MAIN_HAND) {

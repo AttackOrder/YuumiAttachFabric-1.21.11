@@ -33,6 +33,12 @@ bin/
 run/
 run2/
 
+# scratch / temp
+
+scratch/
+temp/
+*.class
+
 # java
 
 hs_err_*.log

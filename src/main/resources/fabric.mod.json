@@ -5,21 +5,22 @@
 	"name": "Yuumi Attach",
 	"description": "A mod that lets you attach to players like Yuumi from League of Legends!",
 	"authors": [
-		"Me!"
+		"yuumizoomi"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/AttackOrder/YuumiAttachFabric-1.21.11",
+		"sources": "https://github.com/AttackOrder/YuumiAttachFabric-1.21.11",
+		"issues": "https://github.com/AttackOrder/YuumiAttachFabric-1.21.11/issues"
 	},
-	"license": "CC0-1.0",
+	"license": "LicenseRef-MITNC-1.0",
 	"icon": "assets/yuumiattach/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.ExampleMod"
+			"com.yuumizoomi.yuumiattach.YuumiAttachMod"
 		],
 		"client": [
-			"com.example.client.ExampleModClient"
+			"com.yuumizoomi.yuumiattach.client.YuumiAttachClient"
 		]
 	},
 	"mixins": [
@@ -29,6 +30,7 @@
 		"fabricloader": ">=0.19.3",
 		"minecraft": "~1.21.11",
 		"java": ">=21",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"geckolib": ">=5.4.5"
 	}
 }

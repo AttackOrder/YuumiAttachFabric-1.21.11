@@ -1,4 +1,4 @@
-package com.example;
+package com.yuumizoomi.yuumiattach;
 
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EntityType;
@@ -9,8 +9,16 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import java.util.UUID;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.manager.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.state.AnimationTest;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class YuumiBookEntity extends Mob {
+public class YuumiBookEntity extends Mob implements GeoEntity {
     private static final EntityDataAccessor<Integer> TARGET_ID = SynchedEntityData.defineId(YuumiBookEntity.class,
             EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> RIDER_ID = SynchedEntityData.defineId(YuumiBookEntity.class,
@@ -21,12 +29,31 @@ public class YuumiBookEntity extends Mob {
     private Entity riderEntity;
     private UUID riderUuid;
 
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
     public YuumiBookEntity(EntityType<? extends Mob> entityType, Level level) {
         super(entityType, level);
         this.setNoGravity(true);
         this.noPhysics = true;
         this.setInvulnerable(true);
         this.setSilent(true);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<YuumiBookEntity>("walk_controller", 5, this::animController));
+    }
+
+    protected PlayState animController(AnimationTest<YuumiBookEntity> event) {
+        if (this.getRiderId() != -1) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("animation.book.walk"));
+        }
+        return PlayState.STOP;
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
     }
 
     @Override

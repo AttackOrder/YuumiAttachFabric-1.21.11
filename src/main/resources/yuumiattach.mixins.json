@@ -1,9 +1,8 @@
 {
 	"required": true,
-	"package": "com.example.mixin",
+	"package": "com.yuumizoomi.yuumiattach.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"ExampleMixin",
 		"PigMixin",
 		"PlayerMixin"
 	],

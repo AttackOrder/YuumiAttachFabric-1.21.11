@@ -1,6 +1,6 @@
-package com.example.mixin;
+package com.yuumizoomi.yuumiattach.mixin;
 
-import com.example.IYuumiProxy;
+import com.yuumizoomi.yuumiattach.IYuumiProxy;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.Mob;

@@ -1,4 +1,4 @@
-package com.example;
+package com.yuumizoomi.yuumiattach;
 
 import java.util.UUID;
 
